@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#283426">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="The Burrow">
+  <meta name="description" content="An illustrated, private library and reading journal.">
+  <title>The Burrow</title>
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/supabase.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to your library</a>
+  <section id="welcome" class="welcome">
+    <div class="welcome-art" aria-hidden="true"></div>
+    <div class="welcome-panel">
+      <img class="welcome-mark" src="assets/icon-192.png" width="58" height="58" alt="">
+      <h1>The Burrow</h1>
+      <p class="welcome-subtitle">Zoë’s library</p>
+      <form id="sign-in" class="auth-form" aria-label="Sign in">
+        <p class="auth-hint">You can use your Hittite study account here.</p>
+        <label>Email <input name="email" type="email" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <p id="auth-error" class="form-message" role="status"></p>
+        <button class="button primary" type="submit"><span data-icon="door"></span><span id="auth-submit">Enter the library</span></button>
+        <button class="text-button" id="auth-mode" type="button">Create an account</button>
+      </form>
+      <button class="text-button install-auth" type="button" data-action="install"><span data-icon="download"></span> Install app</button>
+    </div>
+  </section>
+
+  <div id="shell" class="shell" hidden>
+    <aside class="sidebar" aria-label="Library navigation">
+      <a class="brand" href="#library">
+        <img width="44" height="44" src="assets/icon-192.png" alt="">
+        <span>The Burrow</span>
+      </a>
+      <nav class="navigation" aria-label="Shelves">
+        <a class="nav-link" href="#library" data-route="library"><span data-icon="library"></span><span>Library</span></a>
+        <a class="nav-link" href="#to-read" data-route="to-read"><span data-icon="bookmark"></span><span>To read</span><span class="nav-count" data-count="to-read"></span></a>
+        <a class="nav-link" href="#on-hold" data-route="on-hold"><span data-icon="pause"></span><span>On hold</span><span class="nav-count" data-count="on-hold"></span></a>
+        <a class="nav-link" href="#progress" data-route="progress"><span data-icon="progress"></span><span>Progress</span></a>
+      </nav>
+      <a class="nav-link nav-wishlist" href="#to-buy" data-route="to-buy"><span data-icon="bag"></span><span>To buy</span></a>
+      <div class="sidebar-bottom">
+        <div class="sidebar-divider"></div>
+        <button class="nav-link" type="button" data-action="install"><span data-icon="download"></span><span>Install app</span></button>
+        <button class="nav-link" type="button" data-action="sign-out"><span data-icon="signout"></span><span>Sign out</span></button>
+      </div>
+    </aside>
+
+    <main id="main" class="main" tabindex="-1">
+      <header class="topbar">
+        <a class="mobile-brand" href="#library"><img src="assets/icon-192.png" alt="" width="33" height="33"> The Burrow</a>
+        <span id="sync-status" class="sync-status" role="status"></span>
+        <details class="account-menu" id="account-menu">
+          <summary class="icon-button account-button" aria-label="Library options"><span data-icon="dots"></span></summary>
+          <div class="menu-panel">
+            <a href="#to-buy" class="mobile-wishlist"><span data-icon="bag"></span> To buy</a>
+            <button type="button" data-action="import"><span data-icon="import"></span> Import from spreadsheet</button>
+            <button type="button" data-action="install"><span data-icon="download"></span> Install app</button>
+            <button type="button" data-action="sign-out"><span data-icon="signout"></span> Sign out</button>
+          </div>
+        </details>
+      </header>
+
+      <div id="hero" class="hero">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span></span> Zoë’s library</p>
+          <h1>Welcome to<br>the Burrow</h1>
+          <div class="hero-stats" id="hero-stats"></div>
+        </div>
+      </div>
+
+      <section id="catalog" aria-labelledby="shelf-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="shelf-heading">The shelves</h2>
+            <p id="shelf-count" class="subtle" aria-live="polite"></p>
+          </div>
+          <button class="button primary" type="button" data-action="add"><span data-icon="plus"></span> Add book</button>
+        </div>
+        <div id="toolbar" class="toolbar">
+          <label class="search-field"><span data-icon="search"></span><input id="query" type="search" placeholder="Search books…" aria-label="Search books"></label>
+          <label class="sort-field"><span data-icon="sort"></span><select id="sort" aria-label="Sort books">
+            <option value="title">Title A–Z</option><option value="title-desc">Title Z–A</option>
+            <option value="author">Author A–Z</option><option value="author-desc">Author Z–A</option>
+            <option value="genre">Genre</option><option value="language">Language</option>
+            <option value="status">Reading status</option>
+          </select></label>
+          <button class="button filter-button" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filters"><span data-icon="filter"></span> Filters<span id="filter-count" class="filter-count" hidden></span></button>
+          <div class="view-switch" role="group" aria-label="Library view">
+            <button class="icon-button" type="button" data-view="shelves" aria-label="Shelves view" title="Shelves view"><span data-icon="library"></span></button>
+            <button class="icon-button" type="button" data-view="list" aria-label="List view" title="List view"><span data-icon="list"></span></button>
+          </div>
+        </div>
+        <div id="filters" class="filters" hidden>
+          <label>Genre <select id="genre"></select></label>
+          <label>Language <select id="language"></select></label>
+          <label>Reading status <select id="status"></select></label>
+          <button type="button" class="text-button" data-action="clear-filters">Clear filters</button>
+        </div>
+        <div id="results"></div>
+      </section>
+      <section id="progress-page" class="progress-page" aria-labelledby="progress-heading" hidden></section>
+    </main>
+  </div>
+
+  <dialog id="dialog" class="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
