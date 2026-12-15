@@ -1,9 +1,9 @@
 const cachePrefix = "zoes-burrow-static-";
-const cacheName = cachePrefix + "v1";
+const cacheName = cachePrefix + "v2";
 const localFiles = [
-  "./", "./index.html", "./app.js", "./model.js", "./store.js", "./config.js", "./styles.css", "./manifest.webmanifest",
+  "./", "./index.html", "./app.js?v=2", "./model.js", "./store.js", "./config.js", "./styles.css?v=2", "./manifest.webmanifest",
   "./assets/supabase.js", "./assets/fraunces.woff2", "./assets/dm-sans.woff2", "./assets/reading-room.webp",
-  "./assets/icon-192.png", "./assets/icon-512.png",
+  "./assets/icon-192.png", "./assets/icon-512.png", "./assets/entry-door.webp",
 ];
 const assetURLs = new Set(localFiles.map((path) => new URL(path, self.registration.scope).href));
 

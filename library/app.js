@@ -57,6 +57,21 @@ function readableError(error) {
 }
 function focusView() { $("main").focus({ preventScroll: true }); }
 
+async function openEntrance() {
+  const inside = $("inside");
+  if (!inside.hidden) return;
+
+  const entrance = $("entrance");
+  inside.hidden = false;
+  entrance.classList.add("opening");
+  await Promise.allSettled(entrance.getAnimations().map((animation) => animation.finished));
+
+  entrance.hidden = true;
+  inside.inert = false;
+  if (state.session) focusView();
+  else $("welcome-heading").focus({ preventScroll: true });
+}
+
 function notify(message) {
   $("toast").textContent = message;
   toggle("toast", true);
@@ -552,6 +567,7 @@ async function action(name, button) {
 }
 
 document.querySelectorAll("[data-icon]").forEach((node) => { node.innerHTML = icon(node.dataset.icon); });
+$("open-door").addEventListener("click", openEntrance);
 
 $("sign-in").onsubmit = async (event) => {
   event.preventDefault();
