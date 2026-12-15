@@ -162,7 +162,7 @@ function render() {
   for (const counter of document.querySelectorAll("[data-count]")) {
     counter.textContent = state.loaded ? shelfBooks(state.books, counter.dataset.count).length : "";
   }
-  document.title = state.route === "library" ? "The Burrow" : routes[state.route] + " · The Burrow";
+  document.title = state.route === "library" ? "Zoë’s Bookhouse" : routes[state.route] + " · Zoë’s Bookhouse";
   toggle("hero", state.route === "library");
   toggle("catalog", state.route !== "progress");
   toggle("progress-page", state.route === "progress");
@@ -533,7 +533,7 @@ async function installApp() {
     return;
   }
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  showDialog("Install The Burrow", standalone ? "<p>The Burrow is already open as an app.</p>" :
+  showDialog("Install Zoë’s Bookhouse", standalone ? "<p>Zoë’s Bookhouse is already open as an app.</p>" :
     '<ul class="install-steps"><li><strong>iPhone or iPad</strong> Open in Safari and choose <b>Share → Add to Home Screen</b>.</li>' +
     '<li><strong>Android</strong> In Chrome, open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</li>' +
     '<li><strong>Laptop</strong> In Chrome or Edge, look for the install icon in the address bar or the app menu.</li></ul>');

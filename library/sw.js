@@ -1,7 +1,7 @@
 const cachePrefix = "zoes-burrow-static-";
-const cacheName = cachePrefix + "v2";
+const cacheName = cachePrefix + "v3";
 const localFiles = [
-  "./", "./index.html", "./app.js?v=2", "./model.js", "./store.js", "./config.js", "./styles.css?v=2", "./manifest.webmanifest",
+  "./", "./index.html", "./app.js?v=3", "./model.js", "./store.js", "./config.js", "./styles.css?v=3", "./manifest.webmanifest?v=3",
   "./assets/supabase.js", "./assets/fraunces.woff2", "./assets/dm-sans.woff2", "./assets/reading-room.webp",
   "./assets/icon-192.png", "./assets/icon-512.png", "./assets/entry-door.webp",
 ];

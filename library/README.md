@@ -1,6 +1,6 @@
-# The Burrow
+# Zoë’s Bookhouse
 
-The Burrow is an installable personal library on GitHub Pages. The shelves and list use the same catalog, with separate reading and wishlist shelves and page-based progress.
+Zoë’s Bookhouse is an installable personal library on GitHub Pages. The shelves and list use the same catalog, with separate reading and wishlist shelves and page-based progress.
 
 Open this directory through a local HTTP server to develop the app. In production, GitHub Pages serves the files directly. The web manifest and service worker are scoped to this directory.
 

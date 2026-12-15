@@ -110,22 +110,6 @@ textarea { resize: vertical; }
 .form-message { color: #893a2e; font-size: .88rem; }
 .form-message:empty { display: none; }
 
-.entrance {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: radial-gradient(ellipse at 50% 45%, #3c4933, #253126 62%, #1c251c);
-}
-.doorway {
-  position: relative;
-  inline-size: min(81vw, 71vh, 560px);
-  inline-size: min(81vw, 71svh, 560px);
-  aspect-ratio: 1;
-  perspective: 1100px;
-}
 .doorway::before {
   content: "";
   position: absolute;
@@ -135,26 +119,6 @@ textarea { resize: vertical; }
   background: radial-gradient(ellipse at 68% 52%, #f9d999, #b7793f 60%, #573b28);
   box-shadow: 0 0 45px #e9aa5866, inset 0 0 22px #412d20a6;
   transition: opacity .2s ease;
-}
-.entry-door {
-  position: relative;
-  display: block;
-  inline-size: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: #e4bc75;
-  transform-origin: 16% center;
-  -webkit-tap-highlight-color: transparent;
-}
-.entry-door img {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-  filter: drop-shadow(0 20px 28px #141711b3);
-  transition: filter .18s ease;
-  user-select: none;
 }
 .entry-door:focus-visible { outline: 2px solid #e1bd7b; outline-offset: 7px; }
 @media (hover: hover) {
